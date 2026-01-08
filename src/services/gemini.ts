@@ -34,7 +34,7 @@ export async function getGiftSuggestions(
   const genAI = new GoogleGenerativeAI(apiKey);
 
   const model = genAI.getGenerativeModel({
-    model: 'gemini-2.0-flash-exp',
+    model: 'gemini-2.0-flash',
     generationConfig: {
       temperature: 0.8,
       topP: 0.95,
@@ -59,7 +59,7 @@ export async function getGiftSuggestions(
   ]);
 
   const responseText = result.response.text();
-  const jsonMatch = responseText.match(/{[sS]*}/);
+  const jsonMatch = responseText.match(/\{[\s\S]*\}/);
   if (!jsonMatch) {
     throw new Error('AIからの応答を解析できませんでした');
   }

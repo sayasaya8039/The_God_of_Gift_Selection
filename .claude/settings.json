@@ -81,5 +81,47 @@
   "statusLine": {
     "type": "command",
     "command": "bun x ccusage statusline"
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '{\"systemMessage\": \"【重要リマインド】bnmp使用必須(npm/npx禁止)、ファイル書き込みはJSスクリプト経由、Geminiに相談してから作業\"}'"
+          }
+        ]
+      },
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '{\"systemMessage\": \"【ルール確認】1.bnmp使用(npm禁止) 2.書き込みはJSスクリプト経由 3.Geminiに相談してから作業 4.日本語回答\"}'"
+          }
+        ]
+      },
+      {
+        "matcher": "resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '{\"systemMessage\": \"【ルール確認】bnmp使用、JSスクリプト書き込み、Gemini相談必須\"}'"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'Success'"
+          }
+        ]
+      }
+    ]
   }
 }
